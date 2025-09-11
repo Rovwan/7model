@@ -1,6 +1,7 @@
 package uz.app.dao;
 
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import uz.app.controller.MyConfig;
 import uz.app.entity.User;
@@ -22,5 +23,28 @@ public class UserDao {
         EntityManager entityManager = myConfig.entityManager();
         TypedQuery<User> query = entityManager.createQuery("select u from User u", User.class);
         return query.getResultList();
+    }
+    public User getUserById(Integer id){
+        EntityManager entityManager = myConfig.entityManager();
+        entityManager.getTransaction().begin();
+        User user = entityManager.find(User.class, id);
+        entityManager.getTransaction().commit();
+        entityManager.close();
+        return user;
+    }
+    public void deleteUser(User user){
+        EntityManager entityManager = myConfig.entityManager();
+        entityManager.getTransaction().begin();
+        Query query = entityManager.createQuery("delete from User u where id = :id");
+        query.setParameter("id",user.getUser_id()).executeUpdate();
+        entityManager.getTransaction().commit();
+        entityManager.close();
+    }
+    public void updateUser(User user){
+        EntityManager entityManager = myConfig.entityManager();
+        entityManager.getTransaction().begin();
+        entityManager.merge(user);
+        entityManager.getTransaction().commit();
+        entityManager.close();
     }
 }
