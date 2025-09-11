@@ -13,15 +13,15 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
 
-@WebServlet("/users")
-public class UserController extends HttpServlet {
+@WebServlet("/register")
+public class Register extends HttpServlet {
     UserDao userDao = new UserDao();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         List<User> allUser = userDao.getAllUser();
         req.setAttribute("users", allUser);
-        req.getRequestDispatcher("/users.jsp").forward(req, resp);
+        req.getRequestDispatcher("/register.jsp").forward(req, resp);
     }
 
     @Override
